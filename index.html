@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b8a2ff">
+<title>RedEntradas</title>
+
+<script>
+  // ───────────── TEXTOS DE LA PORTADA (editá solo esto) ─────────────
+  const PORTADA = {
+    titulo:      "Tu entrada, en un solo lugar",
+    mensaje:     "Para ver tu entrada y tu código QR, abrí el enlace personal que te compartieron.",
+    textoBoton:  "Ir a redtickets.uy",
+    enlace:      "https://redtickets.uy"   // único link externo
+  };
+  // ──────────────────────────────────────────────────────────────────
+</script>
+
+<style>
+  :root {
+    --ink: #24124f;
+    --ink-soft: #5d5580;
+    --violet-strong: #6a49d8;
+    --violet: #b8a2ff;
+    --violet-soft: #ece6ff;
+    --bg: #f4f1fc;
+    --line: #e2daf7;
+    --foot: #1d1238;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.4;
+  }
+  :focus-visible { outline: 3px solid var(--violet-strong); outline-offset: 2px; }
+  svg.i { width: 1em; height: 1em; flex: none; }
+
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top .wrap { height: 68px; display: flex; align-items: center; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--violet-strong); }
+  .brand svg { width: 34px; height: 26px; }
+  .brand span { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+
+  main { flex: 1; display: grid; place-items: center; padding: 40px 20px; }
+  .card {
+    position: relative; width: 100%; max-width: 520px; overflow: hidden;
+    padding: 44px 32px 40px; text-align: center;
+    background: #fff; border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(70, 40, 150, .12);
+  }
+  .card::before, .card::after {
+    content: ""; position: absolute; top: 50%; width: 22px; height: 22px;
+    margin-top: -11px; border-radius: 50%; background: var(--bg);
+  }
+  .card::before { left: -11px; }
+  .card::after { right: -11px; }
+  .glyph {
+    display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 20px;
+    border-radius: 50%; background: var(--violet-soft); color: var(--violet-strong); font-size: 38px;
+  }
+  h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+  p { margin: 0 auto 28px; max-width: 380px; font-size: 16px; color: var(--ink-soft); }
+  .boton {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 24px; border-radius: 999px; background: var(--violet);
+    color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none;
+  }
+  .boton:hover { background: #a98cfb; }
+
+  footer { padding: 22px 0; background: var(--foot); color: rgba(255,255,255,.75); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 14px; }
+    .brand span { font-size: 25px; }
+    main { padding: 28px 14px; }
+    .card { padding: 36px 22px 32px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand" aria-label="RedEntradas">
+        <svg viewBox="0 0 32 24" aria-hidden="true">
+          <path fill="#b8a2ff" d="M4 0h24a4 4 0 0 1 4 4v4a4 4 0 0 0 0 8v4a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-4a4 4 0 0 0 0-8V4a4 4 0 0 1 4-4z"/>
+          <path d="M11 4v16" stroke="#fff" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/>
+        </svg>
+        <span>RedEntradas</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="glyph" aria-hidden="true">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg>
+      </div>
+      <h1 id="titulo"></h1>
+      <p id="mensaje"></p>
+      <a class="boton" id="boton" href="#" target="_blank" rel="noopener noreferrer">
+        <span id="boton-texto"></span>
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© RedEntradas</div>
+  </footer>
+
+  <script>
+    document.getElementById("titulo").textContent = PORTADA.titulo;
+    document.getElementById("mensaje").textContent = PORTADA.mensaje;
+    document.getElementById("boton-texto").textContent = PORTADA.textoBoton;
+    document.getElementById("boton").href = PORTADA.enlace;
+  </script>
+</body>
+</html>
